@@ -4,7 +4,7 @@ The easiest way to set up `rpxy-webui` is by using the pre-compiled distribution
 
 ### Prerequisites
 
-- **Package Manager**: `apt`` or dnf`_, depending on OS_
+- **Package Manager**: `apt` or `dnf`_, depending on OS_
 
 **Download and install it (Debian/Ubuntu)**
 
