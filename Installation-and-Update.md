@@ -1,3 +1,25 @@
+## Distribution Package
+
+The probably easiest way to setup rpxy-webui is to use the pre-compiled distribution packages. Right now we do not have a package server but this will come soon. One limitation of this package is that it currently depends on apache24/httpd and will make /rpxy-webui available on all configured vHosts.
+
+### Prerequisites
+
+- **Package Manager**: apt or dnf
+
+**Download and install it (Debian/Ubuntu)**
+
+   ```bash
+   wget https://github.com/Gamerboy59/rpxy-webui/releases/latest/download/rpxy-webui_all.deb && apt-get install -y rpxy-webui_all.deb --fix-broken
+   ```
+
+**Download and install it (RedHat/Alma/Rocky)**
+
+   ```bash
+   wget https://github.com/Gamerboy59/rpxy-webui/releases/latest/download/rpxy-webui.el9.noarch.rpm && dnf install -y rpxy-webui.el9.noarch.rpm
+   ```
+
+Once this has finished installing, you can access `rpxy-webui` at `http://<your-ip>/rpxy-webui`.
+
 ## Installation (pre-compiled)
 
 To install and run rpxy-webui using the pre-build packages, follow these steps:
@@ -140,4 +162,34 @@ To install and run rpxy-webui compiling it yourself, follow these steps:
 4. **Run Migrations and seed database**
    ```bash
    php artisan migrate
+   ```
+
+## Container
+
+You can use `rpxy-webui` in a container, either independently or in conjunction with `rpxy`. Special configuration is required if you intend to use `rpxy` with dynamically defined ports in the configuration, as then the container needs to be set up with host networking. However, this is not necessary if you plan to use only the pre-exposed ports 80 and 443.
+
+### Prerequisites
+
+- **Container Runtime**: Docker, Podman, K3s, K8s or similar
+- **Container Manager**: Docker Compose or similar tools are needed if you want to run `rpxy-webui` and `rpxy` together as containers.
+
+### Standalone
+
+`rpxy-webui` can be run in its own container. You will need to ensure that the configuration file for `rpxy` is made available to the container.
+
+**Start container from docker.io registry**
+
+   ```bash
+   docker run -d -p 80:80 -p 443:443 --name rpxy-webui Gamerboy59/rpxy-webui:latest
+   ```
+
+
+### Combined with rpxy
+
+When used together with `rpxy` as container too, you can simplify the deployment process and also make sure they can share the configuration file. For dynamic port configuration, this configuration requires additional setup to ensure proper networking and integration between the containers.
+
+**Download compose file and start containers**
+
+   ```bash
+   wget https://raw.githubusercontent.com/Gamerboy59/rpxy-webui/main/.build/Container/compose.yaml && docker compose up
    ```
