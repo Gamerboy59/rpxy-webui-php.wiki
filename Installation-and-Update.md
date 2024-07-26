@@ -1,10 +1,10 @@
 ## Distribution Package
 
-The probably easiest way to setup rpxy-webui is to use the pre-compiled distribution packages. Right now we do not have a package server but this will come soon. One limitation of this package is that it currently depends on apache24/httpd and will make /rpxy-webui available on all configured vHosts.
+The easiest way to set up `rpxy-webui` is by using the pre-compiled distribution packages. While we do not have a package server yet, this will be available soon. Currently, the package depends on `apache24/httpd` and will make the web address `/rpxy-webui` available on all configured virtual hosts.
 
 ### Prerequisites
 
-- **Package Manager**: apt or dnf
+- **Package Manager**: `apt`` or dnf`_, depending on OS_
 
 **Download and install it (Debian/Ubuntu)**
 
